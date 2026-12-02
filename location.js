@@ -105,16 +105,16 @@ status.textContent = "NMEA測位中";
 // Bluetooth受信データのバッファ
 let bleBuffer = "";
 
-// NMEAデータを改行単位で処理
-function consumeNmeaText(text) {
-// Bluetooth受信データのバッファ
-let bleBuffer = "";
+// BLE通知の受信回数
 let bleNotifyCount = 0;
 
+// NMEAデータを改行単位で処理
 function consumeNmeaText(text) {
   bleBuffer += text;
 
   const lines = bleBuffer.split(/\r?\n/);
+
+  // 最後の未完成行は次の受信まで保持
   bleBuffer = lines.pop() || "";
 
   for (const line of lines) {
@@ -131,7 +131,6 @@ function consumeNmeaText(text) {
         "Bluetooth受信中：NMEAデータを受信しています。GGA待ち";
     }
   }
-}
 }
 
 // Bluetooth接続
