@@ -191,6 +191,10 @@ bleStartButton.addEventListener("click", async () => {
         BLE_CHARACTERISTIC_UUID
       );
 
+      console.log(bleCharacteristic.properties);
+      const chars = await service.getCharacteristics();
+      for (const c of chars) {console.log(c.uuid, c.properties);}
+
       try {
   const value =
     await bleCharacteristic.readValue();
