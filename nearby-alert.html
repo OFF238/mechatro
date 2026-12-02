@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>近接アラート</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; }
+    body { max-width: 760px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+    h1 { font-size: 1.5rem; }
+    .panel { border: 1px solid #8886; border-radius: 12px; padding: 14px; margin: 14px 0; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    input, button { font: inherit; max-width: 100%; }
+    input[type="file"], input[type="number"] { width: 100%; box-sizing: border-box; }
+    button { padding: 10px 14px; border: 0; border-radius: 8px; cursor: pointer; margin: 6px 6px 6px 0; }
+    button.primary { background: #1769aa; color: white; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .muted { opacity: .75; font-size: .92rem; }
+    .status { font-weight: 700; }
+    .location { border-top: 1px solid #8885; padding: 10px 0; }
+    .location:first-child { border-top: 0; }
+    .distance { font-variant-numeric: tabular-nums; }
+    #error { color: #d33; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>近接アラート</h1>
+  <p>登録地点に近づくと、その地点に設定された MP3 / WAV を再生します。</p>
+
+<section class="panel">
+  <h2>1. 地点データ</h2>
+
+  <label for="zipFile">地図アプリのZIPファイル</label>
+  <input id="zipFile" type="file" accept=".zip">
+
+  <label for="radius">通知距離（メートル）</label>
+  <input id="radius" type="number"
+         min="1" max="2000" value="10">
+
+  <button id="loadBtn" class="primary">ZIPを読み込む</button>
+  <p id="loadStatus">ZIP未読み込み</p>
+</section>
+
+<section class="panel">
+  <h2>2. GPS測定</h2>
+
+  <button id="startBtn" class="primary" disabled>
+    測定開始
+  </button>
+
+  <button id="stopBtn" disabled>
+    測定停止
+  </button>
+
+  <p>状態：<span id="status">停止中</span></p>
+  <p>現在地：<span id="currentPosition">未取得</span></p>
+  <p>GPS精度：<span id="accuracy">—</span></p>
+  <p id="error" role="alert"></p>
+</section>
+
+<section class="panel">
+  <h2>地点との距離</h2>
+  <div id="locations"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="nearby-alert.js"></script>
+</body>
+</html>

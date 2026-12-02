@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>みちびきイヤホン 音声設定</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+   <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <a href="nearby-alert.html">テスト</a>
+  <a href="location.html">測位</a>
+  <h2>地図タップで緯度・経度を取得</h2>
+  <div class="search-box">
+  <input
+    type="text"
+    id="placeSearch"
+    placeholder="地名・住所を入力（例：新潟駅）"
+  >
+
+  <button id="searchButton">場所を検索</button>
+</div>
+
+<p id="searchMessage" role="status"></p>
+  <p>座標を調べたい場所をタップしてください。</p>
+
+  <div id="map"></div>
+
+  <div class="coordinates">
+    <p>緯度：<span id="lat">未選択</span></p>
+    <p>経度：<span id="lng">未選択</span></p>
+    <span id="message"></span>
+  </div>
+
+  
+<!-- 地点をリストに追加するエリア -->
+<div class="selection-panel">
+  <h3>選択中の地点</h3>
+
+  <label for="locationName">地点名</label>
+  <input
+    id="locationName"
+    type="text"
+  >
+
+ <label for="selectedLatInput">緯度</label>
+<input
+  id="selectedLatInput"
+  type="number"
+  step="any"
+>
+
+<label for="selectedLngInput">経度</label>
+<input
+  id="selectedLngInput"
+  type="number"
+  step="any"
+>
+
+  <button id="applyCoordinatesButton">
+    リストに入力
+  </button>
+
+  <p id="selectionMessage"></p>
+</div>
+
+<!-- 地点一覧とJSON操作 -->
+<section class="panel">
+  <h2>地点リスト（<span id="count">0</span>件）</h2>
+
+  <div id="locationList">
+    地点はまだ登録されていません。
+  </div>
+
+ <button id="exportButton">ZIPで保存</button>
+
+<button id="importButton">ZIPを読み込む</button>
+<input
+  id="zipFile"
+  type="file"
+  accept=".zip,application/zip"
+  hidden
+>
+<p id="fileMessage"></p>
+</section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src = "json-save.js"></script>
+  <script src = "json-load.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

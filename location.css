@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: sans-serif;
+  background: #f2f5f8;
+  color: #243044;
+}
+
+.panel {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #0001;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 15px;
+  color: #667085;
+  margin-bottom: 4px;
+}
+
+section p:not(#status) {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+button {
+  padding: 12px 18px;
+  margin: 4px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#startButton {
+  background: #1769aa;
+  color: white;
+}
+
+#status {
+  padding: 12px;
+  background: #eef4f8;
+  border-radius: 8px;
+}

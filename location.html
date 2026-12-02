@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>現在地モニター</title>
+  <link rel="stylesheet" href="location.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>現在地モニター</h1>
+    <p>端末の位置情報を取得して座標を表示します。</p>
+
+<button id="startButton">USB接続で測位開始</button>
+<button id="bleStartButton">Bluetooth接続で測位開始</button>
+<button id="stopButton" disabled>停止</button>
+
+    <section>
+      <h2>緯度</h2>
+      <p id="latitude">---</p>
+
+      <h2>経度</h2>
+      <p id="longitude">---</p>
+
+      <h2>測位精度</h2>
+      <p id="accuracy">---</p>
+
+      <h2>最終更新</h2>
+      <p id="updatedAt">---</p>
+
+      <p id="status">測位を開始してください。</p>
+    </section>
+    <section>
+  <h2>地点を登録</h2>
+
+  <label for="locationName">地点名</label>
+  <input id="locationName" type="text" placeholder="例：公園の入口">
+
+  <button id="addButton">
+    現在地をリストに追加
+  </button>
+
+  <p id="listStatus">まだ地点は登録されていません。</p>
+  <ol id="locationsList"></ol>
+</section>
+
+<section>
+  <h2>ZIPで保存</h2>
+  <button id="saveButton">
+    地点リストをZIPで保存
+  </button>
+  <p id="saveStatus"></p>
+</section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="location.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    #map {
+      height: 65vh;
+      min-height: 350px;
+      width: 100%;
+    }
+
+    .coordinates {
+      margin: 16px 0;
+      padding: 12px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+.search-box {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+#searchMessage {
+  font-size: 14px;
+  color: #555;
+}
+
+.selection-panel {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.selection-panel label {
+  display: block;
+  margin-top: 10px;
+}
+
+.selection-panel input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+
+.selection-panel button {
+  margin-top: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.panel input {
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.location-item {
+  padding: 12px 0;
+  border-top: 1px solid #ddd;
+}
+
+.location-item p {
+  overflow-wrap: anywhere;
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.muted {
+  color: #666;
+  font-size: 14px;
+}
