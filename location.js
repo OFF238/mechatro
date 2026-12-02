@@ -191,6 +191,18 @@ bleStartButton.addEventListener("click", async () => {
         BLE_CHARACTERISTIC_UUID
       );
 
+      try {
+  const value =
+    await bleCharacteristic.readValue();
+
+  console.log(
+    "READ:",
+    new TextDecoder().decode(value)
+  );
+} catch (e) {
+  console.log("READ失敗:", e);
+}
+
     // 受信データの文字コード変換器
     const decoder = new TextDecoder("utf-8");
 
@@ -245,13 +257,6 @@ console.log(
 console.log("Notify開始成功");
 console.log("Characteristic UUID:",
   bleCharacteristic.uuid
-);
-
-const value =
-  await bleCharacteristic.readValue();
-
-console.log(
-  new TextDecoder().decode(value)
 );
 
 bleRunning = true;
