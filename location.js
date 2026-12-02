@@ -247,6 +247,13 @@ console.log("Characteristic UUID:",
   bleCharacteristic.uuid
 );
 
+const value =
+  await bleCharacteristic.readValue();
+
+console.log(
+  new TextDecoder().decode(value)
+);
+
 bleRunning = true;
 bleBuffer = "";
 
