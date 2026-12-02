@@ -200,12 +200,12 @@ bleStartButton.addEventListener("click", async () => {
   event => {
     const value = event.target.value;
 
+        bleNotifyCount++;
+
     const text = decoder.decode(
       value,
       { stream: true }
     );
-
-    bleNotifyCount++;
 
     console.log(
       "BLE通知受信:",
