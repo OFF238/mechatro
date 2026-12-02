@@ -124,7 +124,7 @@ function consumeNmeaText(text) {
 
     console.log("BLE NMEA:", sentence);
 
-    if (sentence.endsWith("GGA")) {
+    if (sentence.endsWith("GGA,")) {
       processNMEA(sentence);
     } else {
       status.textContent =
@@ -195,72 +195,45 @@ bleStartButton.addEventListener("click", async () => {
     const decoder = new TextDecoder("utf-8");
 
     // 通知を受信したときの処理
-//     bleCharacteristic.addEventListener(
-//   "characteristicvaluechanged",
-//   event => {
-//     const value = event.target.value;
-
-//         bleNotifyCount++;
-
-//     const text = decoder.decode(
-//       value,
-//       { stream: true }
-//     );
-
-//     console.log(
-//       "BLE通知受信:",
-//       bleNotifyCount,
-//       "回",
-//       value.byteLength,
-//       "bytes",
-//       text
-//     );
-
-//     status.textContent =
-//       "Bluetooth通知受信：" +
-//       bleNotifyCount +
-//       "回 / " +
-//       value.byteLength +
-//       " bytes / " +
-//       JSON.stringify(text.slice(0, 60));
-
-//     consumeNmeaText(text);
-//   }
-// );
-
-// await bleCharacteristic.startNotifications();
-
-// console.log("Notify開始成功");
-// console.log("Characteristic UUID:",
-//   bleCharacteristic.uuid
-// );
-
-bleCharacteristic.addEventListener(
+    bleCharacteristic.addEventListener(
   "characteristicvaluechanged",
   event => {
     const value = event.target.value;
 
-    console.log("BLE通知を受信！");
-    console.log("受信バイト数:", value.byteLength);
+        bleNotifyCount++;
+
+    const text = decoder.decode(
+      value,
+      { stream: true }
+    );
 
     console.log(
-      "受信HEX:",
-      Array.from(
-        new Uint8Array(
-          value.buffer,
-          value.byteOffset,
-          value.byteLength
-        )
-      )
-      .map(b => b.toString(16).padStart(2, "0"))
-      .join(" ")
+      "BLE通知受信:",
+      bleNotifyCount,
+      "回",
+      value.byteLength,
+      "bytes",
+      text
     );
+
+    status.textContent =
+      "Bluetooth通知受信：" +
+      bleNotifyCount +
+      "回 / " +
+      value.byteLength +
+      " bytes / " +
+      JSON.stringify(text.slice(0, 60));
+
+    consumeNmeaText(text);
   }
 );
 
 await bleCharacteristic.startNotifications();
 
 console.log("Notify開始成功");
+console.log("Characteristic UUID:",
+  bleCharacteristic.uuid
+);
 
 bleRunning = true;
 bleBuffer = "";
