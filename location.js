@@ -192,44 +192,38 @@ bleStartButton.addEventListener("click", async () => {
       );
 
     // 受信データの文字コード変換器
-const decoder = new TextDecoder("ascii");
+    const decoder = new TextDecoder("utf-8");
 
     // 通知を受信したときの処理
-  // 通知を受信したときの処理
-bleCharacteristic.addEventListener(
+    bleCharacteristic.addEventListener(
   "characteristicvaluechanged",
   event => {
     const value = event.target.value;
 
-    bleNotifyCount++;
+        bleNotifyCount++;
 
-    // 受信した生データをバイト配列にする
-    const bytes = new Uint8Array(
-      value.buffer,
-      value.byteOffset,
-      value.byteLength
+    const text = decoder.decode(
+      value,
+      { stream: true }
     );
 
-    // 16進数で表示
-    const hex = Array.from(bytes)
-      .map(byte => byte.toString(16).padStart(2, "0").toUpperCase())
-      .join(" ");
-
-    console.log("BLE受信HEX:", hex);
-
-    // 16進数の元データをASCII文字列に変換
-    const text = decoder.decode(value, { stream: true });
-
-    console.log("BLE受信ASCII:", text);
+    console.log(
+      "BLE通知受信:",
+      bleNotifyCount,
+      "回",
+      value.byteLength,
+      "bytes",
+      text
+    );
 
     status.textContent =
       "Bluetooth通知受信：" +
       bleNotifyCount +
       "回 / " +
       value.byteLength +
-      " bytes";
+      " bytes / " +
+      JSON.stringify(text.slice(0, 60));
 
-    // NMEAとして解析
     consumeNmeaText(text);
   }
 );
@@ -242,6 +236,10 @@ console.log("Notify購読開始成功");
 console.log(
   "Notify設定状態:",
   bleCharacteristic.properties.notify
+);
+console.log(
+  "Indicate設定状態:",
+  bleCharacteristic.properties.indicate
 );
 
 console.log("Notify開始成功");
