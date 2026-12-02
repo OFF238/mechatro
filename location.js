@@ -228,7 +228,19 @@ bleStartButton.addEventListener("click", async () => {
   }
 );
 
+console.log("Notify購読開始前");
+
 await bleCharacteristic.startNotifications();
+
+console.log("Notify購読開始成功");
+console.log(
+  "Notify設定状態:",
+  bleCharacteristic.properties.notify
+);
+console.log(
+  "Indicate設定状態:",
+  bleCharacteristic.properties.indicate
+);
 
 console.log("Notify開始成功");
 console.log("Characteristic UUID:",
