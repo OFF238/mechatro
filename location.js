@@ -198,11 +198,6 @@ bleStartButton.addEventListener("click", async () => {
       try {
   const value =
     await bleCharacteristic.readValue();
-
-  console.log(
-    "READ:",
-    new TextDecoder().decode(value)
-  );
 } catch (e) {
   console.log("READ失敗:", e);
 }

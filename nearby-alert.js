@@ -175,9 +175,9 @@ loadBtn.addEventListener('click', async () => {
 function getRadius() {
   const n = Number(radiusInput.value);
 
-  if (!Number.isFinite(n)) return 50;
+  if (!Number.isFinite(n)) return 1;
 
-  return Math.min(2000, Math.max(5, n));
+  return Math.min(2000, Math.max(1, n));
 }
 
 
