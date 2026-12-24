@@ -305,7 +305,7 @@ if (serialRunning || bleRunning) return;
 
     // ポート速度115200 baudで開く
     await serialPort.open({
-      baudRate: 115200
+      baudRate: 9600
     });
 
 serialRunning = true;

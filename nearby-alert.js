@@ -429,7 +429,7 @@ startBtn.addEventListener("click", async () => {
 
     // QZ1のポート速度
     await serialPort.open({
-      baudRate: 115200
+      baudRate: 9600
     });
 
     serialRunning = true;
